@@ -189,7 +189,7 @@ const Testimonial = () => {
                   </div>
                   <div className="space20" />
                   <p>
-                    The designs delivered by [Your Name] were intuitive and
+                    The designs delivered by Amy were intuitive and
                     engaging, making a significant difference in how users
                     interacted with our platform."
                   </p>
