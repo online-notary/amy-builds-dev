@@ -25,7 +25,7 @@ const Main = () => {
         <div className="hero-heading-area heading1">
           <h5 data-aos="fade-left" data-aos-duration={800}>
             <Image src={Sublogo1} alt="" />
-            Hi, I’m Alex, UI/UX Designer
+            Hi, I’m Amy, UI/UX Designer
           </h5>
           <div className="space24" />
           <h1 data-aos="fade-left" data-aos-duration={900}>

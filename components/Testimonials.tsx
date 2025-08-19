@@ -116,7 +116,7 @@ const Testimonial = () => {
                   </div>
                   <div className="space20" />
                   <p>
-                    "Alex exceeded all expectations with their innovative designs and collaborative approach. Reality that perfectly resonates with
+                    "Amy exceeded all expectations with their innovative designs and collaborative approach. Reality that perfectly resonates with
                     our audience."
                   </p>
                   <div className="space24" />
@@ -204,7 +204,7 @@ const Testimonial = () => {
                   </div>
                   <div className="space20" />
                   <p>
-                    "From wireframes to the final product, Alex brought creativity and functionality together beautifully. The final design not only
+                    "From wireframes to the final product, Amy brought creativity and functionality together beautifully. The final design not only
                     looks fantastic but also works flawlessly across devices."
                   </p>
                   <div className="space24" />
