@@ -38,7 +38,7 @@ const SidebarPage = () => {
       <h3>Amy Patterson</h3>
       <div className="space16" />
       <p>
-        Hi, I’m Alex, a dedicated UI/UX Designer with 10 years of experience
+        Hi, I’m Amy, a dedicated UI/UX Designer with 10 years of experience
         creating meaningful digital experiences.
       </p>
       <div className="space32" />
