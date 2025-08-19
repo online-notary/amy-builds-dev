@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     const { data, error } = await resend.emails.send({
       from: process.env.CONTACT_FROM!,
       to: [process.env.CONTACT_TO!],
-      replyTo: email, // ✅ correct key
+      replyTo: email, // ✅ camelCase
       subject: subject || `New message from ${name}`,
       html,
     });
