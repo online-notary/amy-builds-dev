@@ -1,28 +1,33 @@
-'use client'
-import Blog01 from '@/assets/img/all-images/blog/blog-img1.png'
-import Blog2 from '@/assets/img/all-images/blog/blog-img2.png'
-import Blog3 from '@/assets/img/all-images/blog/blog-img3.png'
-import Blog4 from '@/assets/img/all-images/blog/blog-img4.png'
-import Blog5 from '@/assets/img/all-images/blog/blog-img5.png'
-import Sublog1 from '@/assets/img/icons/sublogo1.svg'
-import Aos from 'aos'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useEffect } from 'react'
-import { Col, Container, Row } from 'react-bootstrap'
-import { FaAngleLeft, FaAngleRight, FaCalendar, FaClock } from 'react-icons/fa6'
+'use client';
+import Blog01 from '@/assets/img/all-images/blog/blog-img1.png';
+import Blog2 from '@/assets/img/all-images/blog/blog-img2.png';
+import Blog3 from '@/assets/img/all-images/blog/blog-img3.png';
+import Blog4 from '@/assets/img/all-images/blog/blog-img4.png';
+import Blog5 from '@/assets/img/all-images/blog/blog-img5.png';
+import Sublog1 from '@/assets/img/icons/sublogo1.svg';
+import Aos from 'aos';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { Col, Container, Row } from 'react-bootstrap';
+import {
+  FaAngleLeft,
+  FaAngleRight,
+  FaCalendar,
+  FaClock,
+} from 'react-icons/fa6';
 
 const Blog = () => {
   useEffect(() => {
     Aos.init({
       duration: 1000,
       once: true,
-    })
+    });
 
     return () => {
-      Aos.refresh()
-    }
-  }, [])
+      Aos.refresh();
+    };
+  }, []);
   return (
     <>
       <div id="list-item-7">
@@ -40,16 +45,30 @@ const Blog = () => {
                     Our Latest Blog Idea
                   </h2>
                   <div className="space24" />
-                  <h2 className="head" data-aos="fade-left" data-aos-duration={1200}>
+                  <h2
+                    className="head"
+                    data-aos="fade-left"
+                    data-aos-duration={1200}
+                  >
                     UI/UX <span>Trends</span>
                   </h2>
                   <div className="space60" />
                   <Row>
                     <Col lg={6} md={6}>
                       <div className="blog-boxarea">
-                        <div className="reveal-item img1  rounded" data-aos="reveal-item">
-                          <div className="reveal-animation reveal-end reveal-primary aos" data-aos="reveal-end" />
-                          <Image className="w-100" src={Blog01} alt="Portfolio image" />
+                        <div
+                          className="reveal-item img1  rounded"
+                          data-aos="reveal-item"
+                        >
+                          <div
+                            className="reveal-animation reveal-end reveal-primary aos"
+                            data-aos="reveal-end"
+                          />
+                          <Image
+                            className="w-100"
+                            src={Blog01}
+                            alt="Portfolio image"
+                          />
                         </div>
                         <div className="content-area">
                           <ul>
@@ -64,13 +83,15 @@ const Blog = () => {
                             </li>
                           </ul>
                           <div className="space16" />
-                          <a href="/blog-single">Behind the Pixels: My Favorite Design Projects</a>
+                          <a href="/blog-single">
+                            Behind the Pixels: My Favorite Design Projects
+                          </a>
                           <div className="space16" />
                           <ul>
                             <li>
                               <Link href="">
                                 <Image src={Blog5} alt="" />
-                                Alex Carry
+                                Amy Patterson
                               </Link>
                             </li>
                             <li>
@@ -85,8 +106,14 @@ const Blog = () => {
                     </Col>
                     <Col lg={6} md={6}>
                       <div className="blog-boxarea">
-                        <div className="reveal-item img1  rounded" data-aos="reveal-item">
-                          <div className="reveal-animation reveal-end reveal-primary aos" data-aos="reveal-end" />
+                        <div
+                          className="reveal-item img1  rounded"
+                          data-aos="reveal-item"
+                        >
+                          <div
+                            className="reveal-animation reveal-end reveal-primary aos"
+                            data-aos="reveal-end"
+                          />
                           <Image className="w-100" src={Blog2} alt="image" />
                         </div>
                         <div className="content-area">
@@ -102,13 +129,16 @@ const Blog = () => {
                             </li>
                           </ul>
                           <div className="space16" />
-                          <a href="/blog-single">Crafting Seamless Experiences: My UI/UX Design Philosophy</a>
+                          <a href="/blog-single">
+                            Crafting Seamless Experiences: My UI/UX Design
+                            Philosophy
+                          </a>
                           <div className="space16" />
                           <ul>
                             <li>
                               <Link href="">
                                 <Image src={Blog5} alt="" />
-                                Alex Carry
+                                Amy Patterson
                               </Link>
                             </li>
                             <li>
@@ -123,8 +153,14 @@ const Blog = () => {
                     </Col>
                     <Col lg={6} md={6}>
                       <div className="blog-boxarea">
-                        <div className="reveal-item img1  rounded" data-aos="reveal-item">
-                          <div className="reveal-animation reveal-end reveal-primary aos" data-aos="reveal-end" />
+                        <div
+                          className="reveal-item img1  rounded"
+                          data-aos="reveal-item"
+                        >
+                          <div
+                            className="reveal-animation reveal-end reveal-primary aos"
+                            data-aos="reveal-end"
+                          />
                           <Image className="w-100" src={Blog3} alt="image" />
                         </div>
                         <div className="content-area">
@@ -140,13 +176,15 @@ const Blog = () => {
                             </li>
                           </ul>
                           <div className="space16" />
-                          <Link href="/blog-single">Staying Ahead: Trends Shaping UI/UX in 2024</Link>
+                          <Link href="/blog-single">
+                            Staying Ahead: Trends Shaping UI/UX in 2024
+                          </Link>
                           <div className="space16" />
                           <ul>
                             <li>
                               <Link href="">
                                 <Image src={Blog5} alt="" />
-                                Alex Carry
+                                Amy Patterson
                               </Link>
                             </li>
                             <li>
@@ -161,8 +199,14 @@ const Blog = () => {
                     </Col>
                     <Col lg={6} md={6}>
                       <div className="blog-boxarea">
-                        <div className="reveal-item img1  rounded" data-aos="reveal-item">
-                          <div className="reveal-animation reveal-end reveal-primary aos" data-aos="reveal-end" />
+                        <div
+                          className="reveal-item img1  rounded"
+                          data-aos="reveal-item"
+                        >
+                          <div
+                            className="reveal-animation reveal-end reveal-primary aos"
+                            data-aos="reveal-end"
+                          />
                           <Image className="w-100" src={Blog4} alt="image" />
                         </div>
                         <div className="content-area">
@@ -177,13 +221,15 @@ const Blog = () => {
                             </li>
                           </ul>
                           <div className="space16" />
-                          <Link href="/blog-single">From Concept to Reality: My Design Process</Link>
+                          <Link href="/blog-single">
+                            From Concept to Reality: My Design Process
+                          </Link>
                           <div className="space16" />
                           <ul>
                             <li>
                               <Link href="">
                                 <Image src={Blog5} alt="" />
-                                Alex Carry
+                                Amy Patterson
                               </Link>
                             </li>
                             <li>
@@ -201,7 +247,11 @@ const Blog = () => {
                       <nav aria-label="Page navigation example">
                         <ul className="pagination justify-content-center">
                           <li className="page-item">
-                            <Link className="page-link" href="" aria-label="Previous">
+                            <Link
+                              className="page-link"
+                              href=""
+                              aria-label="Previous"
+                            >
                               <FaAngleLeft className="fa-solid" />
                             </Link>
                           </li>
@@ -226,7 +276,11 @@ const Blog = () => {
                             </Link>
                           </li>
                           <li className="page-item">
-                            <Link className="page-link" href="" aria-label="Next">
+                            <Link
+                              className="page-link"
+                              href=""
+                              aria-label="Next"
+                            >
                               <FaAngleRight className="fa-solid fa-angle-right" />
                             </Link>
                           </li>
@@ -241,7 +295,7 @@ const Blog = () => {
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default Blog
+export default Blog;

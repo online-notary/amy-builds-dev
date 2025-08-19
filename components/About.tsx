@@ -1,30 +1,30 @@
-'use client'
-import Home2 from '@/assets/img/icons/home2.svg'
-import Home3 from '@/assets/img/icons/home3.svg'
-import Home4 from '@/assets/img/icons/home4.svg'
-import Home5 from '@/assets/img/icons/home5.svg'
-import Sicon1 from '@/assets/img/icons/s-icon1.svg'
-import Sicon2 from '@/assets/img/icons/s-icon2.svg'
-import Sicon3 from '@/assets/img/icons/s-icon3.svg'
-import Sicon4 from '@/assets/img/icons/s-icon4.svg'
-import Sicon5 from '@/assets/img/icons/s-icon5.svg'
-import Sublogo1 from '@/assets/img/icons/sublogo1.svg'
-import Aos from 'aos'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useEffect } from 'react'
-import { Col, Row } from 'react-bootstrap'
+'use client';
+import Home2 from '@/assets/img/icons/home2.svg';
+import Home3 from '@/assets/img/icons/home3.svg';
+import Home4 from '@/assets/img/icons/home4.svg';
+import Home5 from '@/assets/img/icons/home5.svg';
+import Sicon1 from '@/assets/img/icons/s-icon1.svg';
+import Sicon2 from '@/assets/img/icons/s-icon2.svg';
+import Sicon3 from '@/assets/img/icons/s-icon3.svg';
+import Sicon4 from '@/assets/img/icons/s-icon4.svg';
+import Sicon5 from '@/assets/img/icons/s-icon5.svg';
+import Sublogo1 from '@/assets/img/icons/sublogo1.svg';
+import Aos from 'aos';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { Col, Row } from 'react-bootstrap';
 
 const About = () => {
   useEffect(() => {
     Aos.init({
       duration: 1000,
       once: true,
-    })
+    });
     return () => {
-      Aos.refresh()
-    }
-  }, [])
+      Aos.refresh();
+    };
+  }, []);
   return (
     <>
       <div id="list-item-2">
@@ -48,12 +48,15 @@ const About = () => {
             <Row>
               <Col lg={12} data-aos="fade-left" data-aos-duration={1200}>
                 <div className="about-main-boxes">
-                  <h4>Alex Carry</h4>
+                  <h4>Amy Patterson</h4>
                   <div className="space24" />
                   <p>
-                    Hi, I’m Alex Carry, a dedicated UI/UX Designer with 10 years of experience creating meaningful digital experiences. I specialize
-                    in crafting user-centered designs that enhance engagement and drive results. By combining research, creativity, and technical
-                    skills, I deliver solutions that not only look great but also function seamlessly.
+                    Hi, I’m Amy Patterson, a dedicated UI/UX Designer with 10
+                    years of experience creating meaningful digital experiences.
+                    I specialize in crafting user-centered designs that enhance
+                    engagement and drive results. By combining research,
+                    creativity, and technical skills, I deliver solutions that
+                    not only look great but also function seamlessly.
                   </p>
                 </div>
               </Col>
@@ -63,7 +66,10 @@ const About = () => {
                   <div className="content-area">
                     <h4>UI/UX Design</h4>
                     <div className="space16" />
-                    <p>Designing intuitive, user-focused interfaces that prioritize functionality &amp; seamless navigation.</p>
+                    <p>
+                      Designing intuitive, user-focused interfaces that
+                      prioritize functionality &amp; seamless navigation.
+                    </p>
                   </div>
                 </div>
               </Col>
@@ -73,7 +79,10 @@ const About = () => {
                   <div className="content-area">
                     <h4>User Research &amp; Prototyping</h4>
                     <div className="space16" />
-                    <p>Conducting in-depth user research and creating interactive prototypes to validate ideas and refine designs.</p>
+                    <p>
+                      Conducting in-depth user research and creating interactive
+                      prototypes to validate ideas and refine designs.
+                    </p>
                   </div>
                 </div>
               </Col>
@@ -83,7 +92,10 @@ const About = () => {
                   <div className="content-area">
                     <h4>Responsive Web Design</h4>
                     <div className="space16" />
-                    <p>Crafting designs adapt seamlessly across all devices ensuring and a consistent user experience.</p>
+                    <p>
+                      Crafting designs adapt seamlessly across all devices
+                      ensuring and a consistent user experience.
+                    </p>
                   </div>
                 </div>
               </Col>
@@ -93,7 +105,10 @@ const About = () => {
                   <div className="content-area">
                     <h4>Wireframing &amp; Visual Design</h4>
                     <div className="space16" />
-                    <p>Creating detailed wireframes and visually stunning designs to bring ideas into focus.</p>
+                    <p>
+                      Creating detailed wireframes and visually stunning designs
+                      to bring ideas into focus.
+                    </p>
                   </div>
                 </div>
               </Col>
@@ -101,7 +116,11 @@ const About = () => {
               <Col lg={6} md={6}>
                 <h3>Work Experience</h3>
                 <div className="space32" />
-                <div className="about-others-box" data-aos="zoom-in" data-aos-duration={900}>
+                <div
+                  className="about-others-box"
+                  data-aos="zoom-in"
+                  data-aos-duration={900}
+                >
                   <Link href="">2015-2020</Link>
                   <div className="space16" />
                   <h4>
@@ -118,7 +137,11 @@ const About = () => {
                   <div className="space16" />
                   <p>Visionary Tech</p>
                 </div>
-                <div className="about-others-box text-center" data-aos="zoom-in" data-aos-duration={1000}>
+                <div
+                  className="about-others-box text-center"
+                  data-aos="zoom-in"
+                  data-aos-duration={1000}
+                >
                   <h4>Stay With Me </h4>
                   <div className="space18" />
                   <ul>
@@ -153,7 +176,11 @@ const About = () => {
               <Col lg={6} md={6}>
                 <h3>Education</h3>
                 <div className="space32" />
-                <div className="about-others-box" data-aos="zoom-in" data-aos-duration={1100}>
+                <div
+                  className="about-others-box"
+                  data-aos="zoom-in"
+                  data-aos-duration={1100}
+                >
                   <Link href="">2010 - 2013</Link>
                   <div className="space16" />
                   <h4>
@@ -165,7 +192,9 @@ const About = () => {
                   <Link href="">2013 - 2015</Link>
                   <div className="space16" />
                   <h4>
-                    <Link href="">Master's Degree in User Experience Design</Link>
+                    <Link href="">
+                      Master's Degree in User Experience Design
+                    </Link>
                   </h4>
                   <div className="space16" />
                   <p>Massachusetts Institute of Technology (MIT)</p>
@@ -177,7 +206,7 @@ const About = () => {
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default About
+export default About;
