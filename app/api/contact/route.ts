@@ -1,10 +1,19 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export const runtime = 'nodejs'; // avoid edge evaluating at build
 
 export async function POST(req: Request) {
   try {
+    const key = process.env.RESEND_API_KEY;
+    if (!key) {
+      return NextResponse.json(
+        { ok: false, error: 'RESEND_API_KEY is not set' },
+        { status: 500 }
+      );
+    }
+    const resend = new Resend(key);
+
     const {
       name = '',
       email = '',
@@ -39,7 +48,7 @@ export async function POST(req: Request) {
     const { data, error } = await resend.emails.send({
       from: process.env.CONTACT_FROM!,
       to: [process.env.CONTACT_TO!],
-      replyTo: email, // ✅ camelCase
+      replyTo: email, // ✅ correct key
       subject: subject || `New message from ${name}`,
       html,
     });
