@@ -51,12 +51,12 @@ const About = () => {
                   <h4>Amy Patterson</h4>
                   <div className="space24" />
                   <p>
-                    Hi, I’m Amy Patterson, a dedicated UI/UX Designer with 10
-                    years of experience creating meaningful digital experiences.
-                    I specialize in crafting user-centered designs that enhance
-                    engagement and drive results. By combining research,
-                    creativity, and technical skills, I deliver solutions that
-                    not only look great but also function seamlessly.
+                    Hi, I’m Amy Patterson, a UI/UX Designer and Full-Stack
+                    Developer with 20+ years of experience creating user-centered
+                    digital experiences. I design and build solutions using
+                    React, Next.js, Blazor, C#, and SQL, and I also explore
+                    AI-driven tools to craft interfaces that are both engaging
+                    and seamless.
                   </p>
                 </div>
               </Col>
