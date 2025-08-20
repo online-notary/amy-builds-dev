@@ -1,7 +1,7 @@
 'use client'
 import Bars from '@/assets/img/icons/bars-icons1.svg'
 import Mail1 from '@/assets/img/icons/mail1.svg'
-import Logo from '@/assets/img/logo/logo1.png'
+import Logo from '@/assets/img/logo/Amy.png'
 import Logo2 from '@/assets/img/logo/logo2.png'
 import Image from 'next/image'
 import Link from 'next/link'

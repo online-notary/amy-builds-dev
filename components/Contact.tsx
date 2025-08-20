@@ -1,7 +1,7 @@
 'use client';
 import Mail1 from '@/assets/img/icons/mail1.svg';
 import Sublogo from '@/assets/img/icons/sublogo1.svg';
-import Logo1 from '@/assets/img/logo/logo1.png';
+import Logo1 from '@/assets/img/logo/Amy.png';
 import { currentYear } from '@/helper/constants';
 import Aos from 'aos';
 import Image from 'next/image';
