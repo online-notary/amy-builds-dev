@@ -15,6 +15,7 @@
     "bootstrap": "^5.3.3",
     "glightbox": "^3.3.1",
     "jarallax": "^2.2.1",
+    "lovable-tagger": "^1.1.11",
     "magnific-popup": "^1.2.0",
     "next": "15.2.1",
     "react": "^19.0.0",
