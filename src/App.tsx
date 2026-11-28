@@ -4,7 +4,7 @@ import Index from "./pages/Index";
 const App = () => (
   <BrowserRouter>
     <Routes>
-      <Route path="/" element={<Index />} />
+      <Route path="*" element={<Index />} />
     </Routes>
   </BrowserRouter>
 );

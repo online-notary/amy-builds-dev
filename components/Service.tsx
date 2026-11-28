@@ -1,20 +1,28 @@
 'use client'
 import Sublog1 from '@/assets/img/icons/sublogo1.svg'
-import Aos from 'aos'
 import Image from 'next/image'
-import { useEffect } from 'react'
 import { Col, Container, Row } from 'react-bootstrap'
 
+const services = [
+  {
+    title: 'Monthly App Support — from $1,500/month',
+    text: 'I keep your business app running, patched and fixed fast: bug fixes and small improvements, security and framework updates, SQL Server performance tuning, and a developer who already knows your system.',
+  },
+  {
+    title: '.NET Upgrade Health Check — $2,500 fixed',
+    text: '.NET 8 and .NET 9 reached end of support on November 10, 2026. I review your code, packages and database, rank the security risks, and give you a written upgrade plan to .NET 10 with a fixed-price quote.',
+  },
+  {
+    title: 'Custom Builds — fixed-price projects',
+    text: 'Client portals, dashboards, reporting and internal tools built to fit how you work, with React front ends on .NET or Supabase and integrations with the tools you already use.',
+  },
+  {
+    title: 'Website Rescue & Security Fixes',
+    text: 'Hacked site, broken plugin or a page that suddenly stopped working? I find the cause, clean it up and close the hole so it doesn’t happen again.',
+  },
+]
+
 const Service = () => {
-  useEffect(() => {
-    Aos.init({
-      duration: 1000,
-      once: true,
-    })
-    return () => {
-      Aos.refresh()
-    }
-  }, [])
   return (
     <>
       <div id="list-item-3">
@@ -29,44 +37,25 @@ const Service = () => {
                   </h5>
                   <div className="space24" />
                   <h2 data-aos="fade-left" data-aos-duration={1000}>
-                    Elevating Brands
+                    How I Can
                   </h2>
                   <div className="space24" />
                   <h2 className="head" data-aos="fade-left" data-aos-duration={1100}>
-                    Intuitive <span>Design</span>
+                    Help <span>Your Business</span>
                   </h2>
                   <div className="space50" />
-                  <div className="div" data-aos="fade-left" data-aos-duration={900}>
-                    <div className="service-main-boxes">
-                      <h4>UI/UX Design</h4>
-                      <div className="space24" />
-                      <p>Designing intuitive, user-focused interfaces that prioritize functionality and seamless navigation.</p>
+                  {services.map((s, i) => (
+                    <div key={s.title}>
+                      <div className="div" data-aos="fade-left" data-aos-duration={900 + i * 100}>
+                        <div className="service-main-boxes">
+                          <h4>{s.title}</h4>
+                          <div className="space24" />
+                          <p>{s.text}</p>
+                        </div>
+                      </div>
+                      {i < services.length - 1 && <div className="space30" />}
                     </div>
-                  </div>
-                  <div className="space30" />
-                  <div className="div" data-aos="fade-left" data-aos-duration={1000}>
-                    <div className="service-main-boxes">
-                      <h4>User Research &amp; Prototyping</h4>
-                      <div className="space24" />
-                      <p>Conducting in-depth user research and creating interactive prototypes to validate ideas and refine designs.</p>
-                    </div>
-                  </div>
-                  <div className="space30" />
-                  <div className="div" data-aos="fade-left" data-aos-duration={1100}>
-                    <div className="service-main-boxes">
-                      <h4>Responsive Web Design</h4>
-                      <div className="space24" />
-                      <p>Crafting designs that adapt seamlessly across all devices, ensuring a consistent user experience.</p>
-                    </div>
-                  </div>
-                  <div className="space30" />
-                  <div className="div" data-aos="fade-left" data-aos-duration={1200}>
-                    <div className="service-main-boxes">
-                      <h4>Wireframing &amp; Visual Design</h4>
-                      <div className="space24" />
-                      <p>Creating detailed wireframes and visually stunning designs to bring ideas into focus.</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </Col>
             </Row>

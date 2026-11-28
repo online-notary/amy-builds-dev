@@ -1,30 +1,23 @@
-'use client';
-import Home2 from '@/assets/img/icons/home2.svg';
-import Home3 from '@/assets/img/icons/home3.svg';
-import Home4 from '@/assets/img/icons/home4.svg';
-import Home5 from '@/assets/img/icons/home5.svg';
-import Sicon1 from '@/assets/img/icons/s-icon1.svg';
-import Sicon2 from '@/assets/img/icons/s-icon2.svg';
-import Sicon3 from '@/assets/img/icons/s-icon3.svg';
-import Sicon4 from '@/assets/img/icons/s-icon4.svg';
-import Sicon5 from '@/assets/img/icons/s-icon5.svg';
-import Sublogo1 from '@/assets/img/icons/sublogo1.svg';
-import Aos from 'aos';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useEffect } from 'react';
-import { Col, Row } from 'react-bootstrap';
+'use client'
+import Home2 from '@/assets/img/icons/home2.svg'
+import Home3 from '@/assets/img/icons/home3.svg'
+import Home4 from '@/assets/img/icons/home4.svg'
+import Home5 from '@/assets/img/icons/home5.svg'
+import LinkedIn from '@/assets/img/icons/s-icon4.svg'
+import Sublogo1 from '@/assets/img/icons/sublogo1.svg'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Col, Row } from 'react-bootstrap'
+import { BOOKING_URL, LINKEDIN_URL } from './site-config'
+
+const strengths = [
+  { icon: Home2, title: '.NET & C# Development', text: 'Building and extending business applications with C#, ASP.NET MVC, Web API and Entity Framework.' },
+  { icon: Home3, title: 'App Support & Maintenance', text: 'Keeping existing apps healthy: bug fixes, security updates and fast answers when something breaks.' },
+  { icon: Home4, title: 'Upgrades & Modernization', text: 'Moving older .NET apps to supported versions and adding modern React front ends.' },
+  { icon: Home5, title: 'SQL Server & Data', text: 'Database design, T-SQL, stored procedures, SSRS reporting and performance tuning.' },
+]
 
 const About = () => {
-  useEffect(() => {
-    Aos.init({
-      duration: 1000,
-      once: true,
-    });
-    return () => {
-      Aos.refresh();
-    };
-  }, []);
   return (
     <>
       <div id="list-item-2">
@@ -32,15 +25,15 @@ const About = () => {
           <div className="heading1">
             <h5 data-aos="fade-left" data-aos-duration={800}>
               <Image src={Sublogo1} alt="" />
-              About Us
+              About Me
             </h5>
             <div className="space24" />
             <h1 data-aos="fade-left" data-aos-duration={1000}>
-              Crafting Seamless
+              Software That
             </h1>
             <div className="space24" />
             <h1 className="head" data-aos="fade-left" data-aos-duration={1100}>
-              User <span>Experiences</span>
+              Keeps <span>Working</span>
             </h1>
           </div>
           <div className="space60" />
@@ -51,153 +44,82 @@ const About = () => {
                   <h4>Amy Patterson</h4>
                   <div className="space24" />
                   <p>
-                    Hi, I’m Amy Patterson, a UI/UX Designer and Full-Stack
-                    Developer with 20+ years of experience creating user-centered
-                    digital experiences. I design and build solutions using
-                    React, Next.js, Blazor, C#, and SQL, and I also explore
-                    AI-driven tools to craft interfaces that are both engaging
-                    and seamless.
+                    I wanted to be a nurse, but as a single mom with two young sons, I couldn’t make daytime clinicals work. Technology classes fit my schedule. I went to school at night while my boys were asleep.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    I got my start in programming by building Microsoft Access applications with VBA. Stepping through the code one line at a time taught me how to follow the logic, see where things went wrong, and figure out why. That experience shaped how I understand and work with .NET today.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    Over the past 20 years, I’ve helped many hospitals build and support software, drawing on my medical training to understand how their teams work. I’ve also worked with a gas compression company, a movie theater chain, a law firm, a real estate firm, and a financial services company.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    In every technology job I’ve held, someone has needed a better way to keep track of something. Nobody wants to chase down a million spreadsheets to find out whether an invoice was paid or a request was approved. I enjoy building software that makes those answers easy to find.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    If you have an idea for your business, I’d love to hear it. I’m easy to talk to and easy to work with. Tell me what you have in mind, and I’ll walk you through your options in plain English so we can turn your idea into something you can use.
                   </p>
                 </div>
               </Col>
-              <Col lg={6} md={6} data-aos="fade-up" data-aos-duration={900}>
-                <div className="about-boxes2">
-                  <Image src={Home2} alt="" />
-                  <div className="content-area">
-                    <h4>UI/UX Design</h4>
-                    <div className="space16" />
-                    <p>
-                      Designing intuitive, user-focused interfaces that
-                      prioritize functionality &amp; seamless navigation.
-                    </p>
+              {strengths.map((s, i) => (
+                <Col lg={6} md={6} key={s.title} data-aos="fade-up" data-aos-duration={900 + i * 100}>
+                  <div className="about-boxes2">
+                    <Image src={s.icon} alt="" />
+                    <div className="content-area">
+                      <h4>{s.title}</h4>
+                      <div className="space16" />
+                      <p>{s.text}</p>
+                    </div>
                   </div>
-                </div>
-              </Col>
-              <Col lg={6} md={6} data-aos="fade-up" data-aos-duration={1000}>
-                <div className="about-boxes2">
-                  <Image src={Home3} alt="" />
-                  <div className="content-area">
-                    <h4>User Research &amp; Prototyping</h4>
-                    <div className="space16" />
-                    <p>
-                      Conducting in-depth user research and creating interactive
-                      prototypes to validate ideas and refine designs.
-                    </p>
-                  </div>
-                </div>
-              </Col>
-              <Col lg={6} md={6} data-aos="fade-up" data-aos-duration={1100}>
-                <div className="about-boxes2">
-                  <Image src={Home4} alt="" />
-                  <div className="content-area">
-                    <h4>Responsive Web Design</h4>
-                    <div className="space16" />
-                    <p>
-                      Crafting designs adapt seamlessly across all devices
-                      ensuring and a consistent user experience.
-                    </p>
-                  </div>
-                </div>
-              </Col>
-              <Col lg={6} md={6} data-aos="fade-up" data-aos-duration={1200}>
-                <div className="about-boxes2">
-                  <Image src={Home5} alt="" />
-                  <div className="content-area">
-                    <h4>Wireframing &amp; Visual Design</h4>
-                    <div className="space16" />
-                    <p>
-                      Creating detailed wireframes and visually stunning designs
-                      to bring ideas into focus.
-                    </p>
-                  </div>
-                </div>
-              </Col>
-              <div className="soace20" />
+                </Col>
+              ))}
+              <div className="space20" />
               <Col lg={6} md={6}>
-                <h3>Work Experience</h3>
+                <h3>Experience</h3>
                 <div className="space32" />
-                <div
-                  className="about-others-box"
-                  data-aos="zoom-in"
-                  data-aos-duration={900}
-                >
-                  <Link href="">2015-2020</Link>
+                <div className="about-others-box" data-aos="zoom-in" data-aos-duration={900}>
+                  <Link href="#list-item-6">20+ Years</Link>
                   <div className="space16" />
                   <h4>
-                    <Link href="">UI/UX Designer</Link>
+                    <Link href="#list-item-6">Enterprise .NET &amp; SharePoint Developer</Link>
                   </h4>
                   <div className="space16" />
-                  <p>Creative Spark Agency</p>
+                  <p>Including hospitals, law firms and financial services companies</p>
                   <div className="space32" />
-                  <Link href="">2020 - Present</Link>
+                  <Link href="#list-item-3">Today</Link>
                   <div className="space16" />
                   <h4>
-                    <Link href="">Senior UI/UX Designer </Link>
+                    <Link href="#list-item-3">Founder, Amy Builds Dev</Link>
                   </h4>
                   <div className="space16" />
-                  <p>Visionary Tech</p>
+                  <p>Support, upgrades and custom builds for growing businesses</p>
                 </div>
-                <div
-                  className="about-others-box text-center"
-                  data-aos="zoom-in"
-                  data-aos-duration={1000}
-                >
-                  <h4>Stay With Me </h4>
+              </Col>
+              <Col lg={6} md={6}>
+                <h3>Work With Me</h3>
+                <div className="space32" />
+                <div className="about-others-box" data-aos="zoom-in" data-aos-duration={1000}>
+                  <Link href={BOOKING_URL} target="_blank" rel="noreferrer">Free 20-minute call</Link>
+                  <div className="space16" />
+                  <h4>
+                    <Link href={BOOKING_URL} target="_blank" rel="noreferrer">Tell me what’s going on</Link>
+                  </h4>
+                  <div className="space16" />
+                  <p>You’ll get a straight answer about what it takes to fix it, even if the answer is that you don’t need me.</p>
+                </div>
+                <div className="about-others-box text-center" data-aos="zoom-in" data-aos-duration={1100}>
+                  <h4>Stay With Me</h4>
                   <div className="space18" />
                   <ul>
                     <li>
-                      <Link href="">
-                        <Image src={Sicon1} alt="" />
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="">
-                        <Image src={Sicon2} alt="" />
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="">
-                        <Image src={Sicon3} alt="" />
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="">
-                        <Image src={Sicon4} alt="" />
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="" className="m-0">
-                        <Image src={Sicon5} alt="" />
+                      <Link href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="m-0">
+                        <Image src={LinkedIn} alt="" />
                       </Link>
                     </li>
                   </ul>
-                </div>
-              </Col>
-              <Col lg={6} md={6}>
-                <h3>Education</h3>
-                <div className="space32" />
-                <div
-                  className="about-others-box"
-                  data-aos="zoom-in"
-                  data-aos-duration={1100}
-                >
-                  <Link href="">2010 - 2013</Link>
-                  <div className="space16" />
-                  <h4>
-                    <Link href="">Bachelor's Degree in Graphic Design</Link>
-                  </h4>
-                  <div className="space16" />
-                  <p>University of California</p>
-                  <div className="space32" />
-                  <Link href="">2013 - 2015</Link>
-                  <div className="space16" />
-                  <h4>
-                    <Link href="">
-                      Master's Degree in User Experience Design
-                    </Link>
-                  </h4>
-                  <div className="space16" />
-                  <p>Massachusetts Institute of Technology (MIT)</p>
                 </div>
               </Col>
               <div className="space20" />
@@ -206,7 +128,7 @@ const About = () => {
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-export default About;
+export default About
