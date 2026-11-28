@@ -29,7 +29,7 @@ const SidebarPage = () => {
       <div className="space44" />
       <div className="btn-area1 text-center">
         <Link href={RESUME_URL} target="_blank" rel="noreferrer" className="vl-btn1">
-          Download Resume <Image src={Download} alt="" />
+          Resume <Image src={Download} alt="" />
         </Link>
       </div>
       <div className="space30" />
