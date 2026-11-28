@@ -1,4 +1,5 @@
 // Amy Builds — homepage
+import heroPhoto from "../../assets/img/all-images/hero/hero-img.png";
 // Booking link and contact email used across the page.
 const BOOKING_URL = "https://links.mediadrops.net/widget/bookings/amybuilds-consultation";
 const EMAIL = "amy@mediadrops.net";
@@ -47,21 +48,31 @@ const projects = [
   {
     name: "Food Ease Counseling",
     tag: "Security fix",
+    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.0658591960812458.jpg",
     text: "Found and removed a malicious WordPress plugin that was injecting a fake form to trick visitors into handing over sensitive data. Cleaned the live site and closed the hole.",
   },
   {
     name: "Brightness Financial",
     tag: "Rebuild",
+    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.09657145661470601.jpg",
     text: "Redesigned and rebuilt the site with Next.js, Tailwind CSS and Supabase for faster load times, better mobile use and cleaner navigation.",
   },
   {
     name: "24 Hour Realty",
     tag: "Website",
+    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.506064853744253.jpg",
     text: "Built and maintain the web presence for a real estate brokerage that promises round-the-clock service.",
   },
   {
-    name: "Notary Directory",
+    name: "Spenner Services",
+    tag: "Website",
+    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.3346522312836697.jpg",
+    text: "Built a clean, responsive website for Spenner Services, built around their message of empowering healthcare teams.",
+  },
+  {
+    name: "Notary Page",
     tag: "Web app",
+    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.7870212756256413.jpg",
     text: "Designed and built a searchable directory for notary services.",
   },
 ];
@@ -115,7 +126,8 @@ const Index = () => (
 
     <main id="top">
       <section className="ab-hero">
-        <div className="ab-wrap">
+        <div className="ab-wrap ab-hero-grid">
+          <div>
           <p className="ab-eyebrow">Senior .NET, React &amp; SQL developer · Texas</p>
           <h1>I keep your business software running, secure and up to date.</h1>
           <p className="ab-lead">
@@ -128,6 +140,8 @@ const Index = () => (
             <a href="#services" className="ab-link">See services →</a>
           </div>
           <p className="ab-stack">.NET / C# · ASP.NET · React · SQL Server · Supabase · SharePoint</p>
+          </div>
+          <img className="ab-photo" src={heroPhoto} alt="Amy Patterson" />
         </div>
       </section>
 
@@ -184,7 +198,8 @@ const Index = () => (
           <h2>Recent client work</h2>
           <div className="ab-grid2">
             {projects.map((p) => (
-              <div key={p.name} className="ab-card">
+              <div key={p.name} className="ab-card ab-project">
+                <img src={p.img} alt={`${p.name} website`} loading="lazy" />
                 <span className="ab-tag">{p.tag}</span>
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
