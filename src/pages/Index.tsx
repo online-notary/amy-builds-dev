@@ -1,10 +1,29 @@
-// Amy Builds — homepage
+// Amy Builds — homepage (keeps the original dark design: icon side menu,
+// sticky profile card, yellow accent) with updated content.
 import { useEffect, useState } from "react";
-import { FiHome, FiBriefcase, FiMessageSquare, FiFolder, FiList, FiUser, FiMail } from "react-icons/fi";
+import {
+  FiHome, FiUser, FiBriefcase, FiAward, FiFolder, FiMessageSquare, FiMail,
+  FiCalendar, FiLinkedin, FiFileText, FiCheck,
+} from "react-icons/fi";
 import heroPhoto from "../../assets/img/all-images/hero/amy-patterson.jpg";
-// Booking link and contact email used across the page.
+import logo from "../../assets/img/logo/Amy.png";
+
 const BOOKING_URL = "https://links.mediadrops.net/widget/bookings/amybuilds-consultation";
 const EMAIL = "amy@mediadrops.net";
+const LINKEDIN_URL = "https://www.linkedin.com/in/amylynnpatterson/";
+const RESUME_URL = "/Amy_Patterson_Resume.pdf";
+const JOTFORM_URL = "https://form.jotform.com/261023362146144";
+const PORTFOLIO_IMG = "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/";
+
+const navLinks = [
+  { id: "home", label: "Home", Icon: FiHome },
+  { id: "about", label: "About", Icon: FiUser },
+  { id: "services", label: "Services", Icon: FiBriefcase },
+  { id: "skills", label: "Skills", Icon: FiAward },
+  { id: "portfolio", label: "Portfolio", Icon: FiFolder },
+  { id: "testimonials", label: "Testimonials", Icon: FiMessageSquare },
+  { id: "contact", label: "Contact", Icon: FiMail },
+];
 
 const offers = [
   {
@@ -46,36 +65,43 @@ const offers = [
   },
 ];
 
+const skillGroups = [
+  { title: "Back end", items: ["C# / .NET", "ASP.NET MVC", "Web API", "REST APIs", "Microservices", "Entity Framework", "ADO.NET", "LINQ"] },
+  { title: "Front end", items: ["React", "Next.js", "Angular", "Blazor", "TypeScript", "JavaScript", "HTML5 / CSS3", "Tailwind CSS", "Bootstrap"] },
+  { title: "Data", items: ["SQL Server", "T-SQL", "Stored procedures", "SSRS", "Supabase", "Database design", "Performance tuning"] },
+  { title: "Enterprise", items: ["Active Directory / LDAP", "SharePoint", "Kentico CMS", "Git", "CI/CD pipelines", "Agile / Scrum"] },
+];
+
 const projects = [
   {
     name: "Food Ease Counseling",
     tag: "Security fix",
-    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.0658591960812458.jpg",
-    text: "Found and removed a malicious WordPress plugin that was injecting a fake form to trick visitors into handing over sensitive data. Cleaned the live site and closed the hole.",
+    img: `${PORTFOLIO_IMG}0.0658591960812458.jpg`,
+    text: "Found and removed a malicious WordPress plugin that injected a fake form to trick visitors into handing over sensitive data. Cleaned the live site and closed the hole.",
   },
   {
     name: "Brightness Financial",
     tag: "Rebuild",
-    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.09657145661470601.jpg",
-    text: "Redesigned and rebuilt the site with Next.js, Tailwind CSS and Supabase for faster load times, better mobile use and cleaner navigation.",
+    img: `${PORTFOLIO_IMG}0.09657145661470601.jpg`,
+    text: "Redesigned and rebuilt with Next.js, Tailwind CSS and Supabase for faster load times, better mobile use and cleaner navigation.",
   },
   {
     name: "24 Hour Realty",
     tag: "Website",
-    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.506064853744253.jpg",
+    img: `${PORTFOLIO_IMG}0.506064853744253.jpg`,
     text: "Built and maintain the web presence for a real estate brokerage that promises round-the-clock service.",
   },
   {
     name: "Spenner Services",
     tag: "Website",
-    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.3346522312836697.jpg",
-    text: "Built a clean, responsive website for Spenner Services, built around their message of empowering healthcare teams.",
+    img: `${PORTFOLIO_IMG}0.3346522312836697.jpg`,
+    text: "A clean, responsive website built around their message of empowering healthcare teams.",
   },
   {
     name: "Notary Page",
     tag: "Web app",
-    img: "https://nlreaioieilakocwthha.supabase.co/storage/v1/object/public/portfolio/0.7870212756256413.jpg",
-    text: "Designed and built a searchable directory for notary services.",
+    img: `${PORTFOLIO_IMG}0.7870212756256413.jpg`,
+    text: "A searchable directory that helps people find notary services.",
   },
 ];
 
@@ -93,8 +119,7 @@ const testimonials = [
     role: "Winstead PC",
   },
   {
-    quote:
-      "Give her a problem to solve, describe what you are looking for, and turn her loose.",
+    quote: "Give her a problem to solve, describe what you are looking for, and turn her loose.",
     name: "John Barney",
     role: "Director of IT Innovation",
   },
@@ -104,216 +129,227 @@ const testimonials = [
     name: "Lisa Reznicek",
     role: "IT Portfolio Manager",
   },
+  {
+    quote:
+      "I found her to be an extremely hard-working professional with a positive, can-do attitude.",
+    name: "Lori Lamkins",
+    role: "Senior IT Program / Project Manager",
+  },
 ];
 
-const steps = [
-  { n: "1", title: "Free 20-minute call", text: "Tell me what's broken, slow or worrying you." },
-  { n: "2", title: "Clear plan and price", text: "You get a written scope and a fixed price or monthly rate. No surprises." },
-  { n: "3", title: "I fix it and stay on", text: "I do the work, then keep your app healthy month to month." },
-];
+const initials = (name: string) =>
+  name.replace(/\(.*?\)/g, "").split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("");
 
-const sideLinks = [
-  { id: "top", label: "Home", Icon: FiHome },
-  { id: "services", label: "Services", Icon: FiBriefcase },
-  { id: "testimonials", label: "Testimonials", Icon: FiMessageSquare },
-  { id: "work", label: "Work", Icon: FiFolder },
-  { id: "process", label: "How it works", Icon: FiList },
-  { id: "about", label: "About", Icon: FiUser },
-  { id: "contact", label: "Contact", Icon: FiMail },
-];
-
-const SideMenu = () => {
-  const [active, setActive] = useState("top");
-
+const useActiveSection = () => {
+  const [active, setActive] = useState("home");
   useEffect(() => {
-    const sections = sideLinks
+    const els = navLinks
       .map((l) => document.getElementById(l.id))
       .filter((el): el is HTMLElement => el !== null);
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-40% 0px -55% 0px" }
     );
-    sections.forEach((el) => observer.observe(el));
+    els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-
-  return (
-    <nav className="ab-side" aria-label="Page sections">
-      {sideLinks.map(({ id, label, Icon }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className={active === id ? "is-active" : undefined}
-          aria-label={label}
-          aria-current={active === id ? "true" : undefined}
-        >
-          <Icon aria-hidden="true" />
-          <span className="ab-side-tip">{label}</span>
-        </a>
-      ))}
-    </nav>
-  );
+  return active;
 };
 
-const Index = () => (
-  <div className="ab">
-    <SideMenu />
-    <header className="ab-nav">
-      <div className="ab-wrap ab-nav-inner">
-        <a href="#top" className="ab-logo">Amy Builds</a>
-        <nav>
-          <a href="#services">Services</a>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href={BOOKING_URL} className="ab-btn ab-btn-sm">Book a call</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <section id="top" className="ab-hero">
-        <div className="ab-wrap ab-hero-grid">
-          <div>
-          <p className="ab-eyebrow">Senior .NET, React &amp; SQL developer · Texas</p>
-          <h1>I keep your business software running, secure and up to date.</h1>
-          <p className="ab-lead">
-            20+ years building and supporting the apps companies depend on, including
-            at major Texas law firms. I fix what's broken, upgrade what's
-            outdated, and stay on so it doesn't happen again.
-          </p>
-          <div className="ab-cta-row">
-            <a href={BOOKING_URL} className="ab-btn">Book a free 20-minute call</a>
-            <a href="#services" className="ab-link">See services →</a>
-          </div>
-          <p className="ab-stack">.NET / C# · ASP.NET · React · SQL Server · Supabase · SharePoint</p>
-          </div>
-          <img className="ab-photo" src={heroPhoto} alt="Amy Patterson" />
-        </div>
-      </section>
-
-      <section className="ab-band">
-        <div className="ab-wrap">
-          <p>
-            <strong>Running .NET 8 or .NET 9?</strong> Both reached end of support on
-            November 10, 2026 and no longer get security patches.{" "}
-            <a href={BOOKING_URL}>Get an upgrade Health Check →</a>
-          </p>
-        </div>
-      </section>
-
-      <section id="services" className="ab-section">
-        <div className="ab-wrap">
-          <h2>How I can help</h2>
-          <div className="ab-grid3">
-            {offers.map((o) => (
-              <div key={o.name} className={`ab-card${o.featured ? " ab-card-featured" : ""}`}>
-                {o.featured && <span className="ab-badge">Most popular</span>}
-                <h3>{o.name}</h3>
-                <p className="ab-price">{o.price}</p>
-                <p>{o.pitch}</p>
-                <ul>
-                  {o.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="testimonials" className="ab-section ab-alt">
-        <div className="ab-wrap">
-          <h2>What people I've worked with say</h2>
-          <div className="ab-grid2">
-            {testimonials.map((t) => (
-              <figure key={t.name} className="ab-quote">
-                <blockquote>“{t.quote}”</blockquote>
-                <figcaption>
-                  <strong>{t.name}</strong>
-                  <span>{t.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="work" className="ab-section">
-        <div className="ab-wrap">
-          <h2>Recent client work</h2>
-          <div className="ab-grid2">
-            {projects.map((p) => (
-              <div key={p.name} className="ab-card ab-project">
-                <img src={p.img} alt={`${p.name} website`} loading="lazy" />
-                <span className="ab-tag">{p.tag}</span>
-                <h3>{p.name}</h3>
-                <p>{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="process" className="ab-section ab-alt">
-        <div className="ab-wrap">
-          <h2>How it works</h2>
-          <div className="ab-grid3">
-            {steps.map((s) => (
-              <div key={s.n} className="ab-step">
-                <span className="ab-step-n">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="ab-section">
-        <div className="ab-wrap ab-narrow">
-          <h2>About Amy</h2>
-          <p>
-            I started in technology as a single mom studying late at night after my sons
-            fell asleep. I wanted a career that could support my family, and I wasn't
-            going to let a tough start stop me.
-          </p>
-          <p>
-            Twenty years later, I've built and supported enterprise systems in .NET, SQL
-            Server and SharePoint, including at major Texas law firms, and I now help
-            small and mid-size businesses keep their software healthy.
-          </p>
-          <p>
-            One teacher taught me resilience, another taught me clarity. I bring both to
-            every client: I stick with hard problems, and I explain things in plain
-            English.
-          </p>
-        </div>
-      </section>
-
-      <section id="contact" className="ab-section ab-contact">
-        <div className="ab-wrap ab-narrow">
-          <h2>Let's talk about your software</h2>
-          <p>
-            Tell me what's going on. You'll get a straight answer about what it takes to
-            fix it, even if the answer is that you don't need me.
-          </p>
-          <div className="ab-cta-row ab-center">
-            <a href={BOOKING_URL} className="ab-btn">Book a free 20-minute call</a>
-            <a href={`mailto:${EMAIL}`} className="ab-link">{EMAIL}</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer className="ab-footer">
-      <div className="ab-wrap">© {new Date().getFullYear()} Amy Builds. Texas-based, working with clients anywhere.</div>
-    </footer>
-  </div>
+const Eyebrow = ({ children }: { children: string }) => (
+  <p className="am-eyebrow">
+    <span className="am-dot" aria-hidden="true" />
+    {children}
+  </p>
 );
+
+const Index = () => {
+  const active = useActiveSection();
+
+  return (
+    <div className="am">
+      <header className="am-top">
+        <a href="#home" className="am-logo"><img src={logo} alt="Amy Builds" /></a>
+        <a href={BOOKING_URL} className="am-btn am-btn-sm" target="_blank" rel="noreferrer">
+          <FiCalendar aria-hidden="true" /> Book a call
+        </a>
+      </header>
+
+      <nav className="am-rail" aria-label="Page sections">
+        {navLinks.map(({ id, label, Icon }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={active === id ? "is-active" : undefined}
+            aria-label={label}
+            aria-current={active === id ? "true" : undefined}
+          >
+            <Icon aria-hidden="true" />
+            <span className="am-tip">{label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div className="am-layout">
+        <aside className="am-card-col">
+          <div className="am-card">
+            <img className="am-photo" src={heroPhoto} alt="Amy Patterson" />
+            <h2 className="am-name">Amy Patterson</h2>
+            <p className="am-bio">
+              Senior .NET, React &amp; SQL developer with 20+ years of experience. I keep
+              business software running, secure and up to date.
+            </p>
+            <div className="am-social">
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
+              <a href={`mailto:${EMAIL}`} aria-label="Email"><FiMail /></a>
+              <a href={RESUME_URL} target="_blank" rel="noreferrer" aria-label="Résumé"><FiFileText /></a>
+            </div>
+            <a href={BOOKING_URL} className="am-btn am-btn-block" target="_blank" rel="noreferrer">
+              Book a free 20-minute call <FiCalendar aria-hidden="true" />
+            </a>
+            <p className="am-copy">© {new Date().getFullYear()} AMY BUILDS DEV. All rights reserved.</p>
+          </div>
+        </aside>
+
+        <main className="am-main">
+          <section id="home" className="am-section am-hero">
+            <Eyebrow>Hi, I'm Amy</Eyebrow>
+            <h1>
+              I keep your business software <span>running, secure</span> and up to date.
+            </h1>
+            <p className="am-lead">
+              20+ years building and supporting the apps companies depend on, including at
+              major Texas law firms. I fix what's broken, upgrade what's outdated, and stay
+              on so it doesn't happen again.
+            </p>
+            <div className="am-cta-row">
+              <a href={BOOKING_URL} className="am-btn" target="_blank" rel="noreferrer">
+                Book a free 20-minute call
+              </a>
+              <a href="#services" className="am-link">See services →</a>
+            </div>
+            <div className="am-alert">
+              <strong>Running .NET 8 or .NET 9?</strong> Both reached end of support on
+              November 10, 2026 and no longer get security patches.{" "}
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer">Get an upgrade Health Check →</a>
+            </div>
+          </section>
+
+          <section id="about" className="am-section">
+            <Eyebrow>About me</Eyebrow>
+            <h2>From late-night study to <span>20 years</span> of enterprise work</h2>
+            <p>
+              I started in technology as a single mom, studying late at night after my sons
+              fell asleep. I wanted a career that could support my family, and I wasn't going
+              to let a tough start stop me.
+            </p>
+            <p>
+              Since then I've built and supported enterprise systems in .NET, SQL Server and
+              SharePoint, including at major Texas law firms, and I now help small and
+              mid-size businesses keep their software healthy.
+            </p>
+            <p>
+              One teacher taught me resilience, another taught me clarity. I bring both to
+              every client: I stick with hard problems, and I explain things in plain English.
+            </p>
+          </section>
+
+          <section id="services" className="am-section">
+            <Eyebrow>Services</Eyebrow>
+            <h2>How I can <span>help</span></h2>
+            <div className="am-grid3">
+              {offers.map((o) => (
+                <div key={o.name} className={`am-panel${o.featured ? " am-featured" : ""}`}>
+                  {o.featured && <span className="am-badge">Most popular</span>}
+                  <h3>{o.name}</h3>
+                  <p className="am-price">{o.price}</p>
+                  <p>{o.pitch}</p>
+                  <ul className="am-checks">
+                    {o.points.map((p) => (
+                      <li key={p}><FiCheck aria-hidden="true" />{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="skills" className="am-section">
+            <Eyebrow>My tech stack</Eyebrow>
+            <h2>The technologies I <span>work with</span></h2>
+            <div className="am-grid2">
+              {skillGroups.map((g) => (
+                <div key={g.title} className="am-panel">
+                  <h3>{g.title}</h3>
+                  <div className="am-tags">
+                    {g.items.map((i) => <span key={i}>{i}</span>)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="portfolio" className="am-section">
+            <Eyebrow>My portfolio</Eyebrow>
+            <h2>Real customer websites, <span>real results</span></h2>
+            <div className="am-grid2">
+              {projects.map((p) => (
+                <div key={p.name} className="am-panel am-project">
+                  <img src={p.img} alt={`${p.name} website`} loading="lazy" />
+                  <div className="am-project-body">
+                    <span className="am-tag">{p.tag}</span>
+                    <h3>{p.name}</h3>
+                    <p>{p.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="testimonials" className="am-section">
+            <Eyebrow>Testimonials</Eyebrow>
+            <h2>What people I've worked with <span>say</span></h2>
+            <div className="am-grid2">
+              {testimonials.map((t) => (
+                <figure key={t.name} className="am-panel am-quote">
+                  <blockquote>“{t.quote}”</blockquote>
+                  <figcaption>
+                    <span className="am-avatar" aria-hidden="true">{initials(t.name)}</span>
+                    <span>
+                      <strong>{t.name}</strong>
+                      <small>{t.role}</small>
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+
+          <section id="contact" className="am-section">
+            <Eyebrow>Contact me</Eyebrow>
+            <h2>Have a project in mind? <span>Let's talk.</span></h2>
+            <p>
+              Tell me what's going on. You'll get a straight answer about what it takes to fix
+              it, even if the answer is that you don't need me.
+            </p>
+            <div className="am-cta-row">
+              <a href={BOOKING_URL} className="am-btn" target="_blank" rel="noreferrer">
+                Book a free 20-minute call
+              </a>
+              <a href={`mailto:${EMAIL}`} className="am-link">{EMAIL}</a>
+            </div>
+            <div className="am-panel am-form">
+              <iframe title="Contact form" src={JOTFORM_URL} loading="lazy" />
+            </div>
+          </section>
+
+          <footer className="am-footer">
+            © {new Date().getFullYear()} Amy Builds Dev · Texas-based, working with clients anywhere.
+          </footer>
+        </main>
+      </div>
+    </div>
+  );
+};
 
 export default Index;
