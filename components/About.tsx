@@ -44,11 +44,19 @@ const About = () => {
                   <h4>Amy Patterson</h4>
                   <div className="space24" />
                   <p>
-                    I got my start in technology as a single mom, studying late at the kitchen table after my sons fell asleep. Over the past 20 years, I’ve built and supported software that hospitals, law firms, and businesses rely on every day, working with .NET, SQL Server, and SharePoint.
+                    I wanted to be a nurse, but as a single mom with two young sons, I couldn’t make daytime clinicals work. Technology classes fit my schedule. After my boys fell asleep, I’d study online at the kitchen table. My instructors encouraged me to solve problems with both logic and creativity, and 20 years later, that’s still what I enjoy about the work.
                   </p>
                   <div className="space16" />
                   <p>
-                    Today, I help small and mid-sized businesses fix what’s slowing them down and keep the software they depend on running smoothly. When something goes wrong, I explain what happened, what it will take to fix it, and what your options are, all in plain English.
+                    My medical training helped me understand how healthcare teams work. I’ve drawn on it in several roles, from building hospital reporting tools to developing software at UCLA Health. I’ve also built systems for law firms, insurers, and other businesses using .NET, SQL Server, and SharePoint.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    In every technology job I’ve held, someone has needed a better way to keep track of something. Nobody wants to chase down a million spreadsheets just to find out who’s handling an invoice or where a request stands.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    Today, I help small and mid-sized businesses keep their software running smoothly and turn new ideas into tools they can use every day. If you’re looking for someone who’s easy to talk to and easy to work with, I’d love to hear what you have in mind. Reach out, and let’s talk about how to bring your idea to life.
                   </p>
                 </div>
               </Col>
