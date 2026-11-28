@@ -1,7 +1,7 @@
 // Amy Builds — homepage
-// Edit the two constants below before publishing.
-const BOOKING_URL = "#contact"; // TODO: replace with your GoHighLevel calendar link
-const EMAIL = "hello@amybuilds.dev"; // TODO: replace with your real email address
+// Booking link and contact email used across the page.
+const BOOKING_URL = "https://links.mediadrops.net/widget/bookings/amybuilds-consultation";
+const EMAIL = "amy@mediadrops.net";
 
 const offers = [
   {
