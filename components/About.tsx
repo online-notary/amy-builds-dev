@@ -44,7 +44,11 @@ const About = () => {
                   <h4>Amy Patterson</h4>
                   <div className="space24" />
                   <p>
-                    I started in technology as a single mom, studying late at night after my sons fell asleep. Twenty years later, I’ve built and supported enterprise systems in .NET, SQL Server and SharePoint, including at major Texas law firms. Today I help small and mid-size businesses keep their software healthy, and I explain everything in plain English.
+                    I got my start in technology as a single mom, studying late at the kitchen table after my sons fell asleep. Over the past 20 years, I’ve built and supported software that hospitals, law firms, and businesses rely on every day, working with .NET, SQL Server, and SharePoint.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    Today, I help small and mid-sized businesses fix what’s slowing them down and keep the software they depend on running smoothly. When something goes wrong, I explain what happened, what it will take to fix it, and what your options are, all in plain English.
                   </p>
                 </div>
               </Col>
