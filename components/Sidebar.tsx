@@ -1,11 +1,11 @@
 'use client'
 import Hero from '@/assets/img/all-images/hero/amy-patterson.jpg'
-import Download from '@/assets/img/icons/download1.svg'
 import LinkedIn from '@/assets/img/icons/s-icon4.svg'
 import { currentYear } from '@/helper/constants'
 import Image from 'next/image'
 import Link from 'next/link'
-import { LINKEDIN_URL, RESUME_URL } from './site-config'
+import { FaLinkedinIn } from 'react-icons/fa6'
+import { LINKEDIN_URL } from './site-config'
 
 const SidebarPage = () => {
   return (
@@ -28,8 +28,8 @@ const SidebarPage = () => {
       </ul>
       <div className="space44" />
       <div className="btn-area1 text-center">
-        <Link href={RESUME_URL} target="_blank" rel="noreferrer" className="vl-btn1">
-          Resume <Image src={Download} alt="" />
+        <Link href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="vl-btn1">
+          View LinkedIn <FaLinkedinIn aria-hidden="true" />
         </Link>
       </div>
       <div className="space30" />
