@@ -10,7 +10,6 @@ import Service from "@/components/Service";
 import Skills from "@/components/Skills";
 import Portfolio from "@/components/Portfolio";
 import Testimonials from "@/components/Testimonials";
-import Blog from "@/components/Blog";
 import Contact from "@/components/Contact";
 
 const Index = () => {
@@ -42,8 +41,6 @@ const Index = () => {
                 <Portfolio />
                 <div className="space30" />
                 <Testimonials />
-                <div className="space30" />
-                <Blog />
                 <div className="space60" />
                 <Contact />
               </div>

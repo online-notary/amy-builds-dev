@@ -1,25 +1,19 @@
 'use client'
-import Portfolio1 from '@/assets/img/all-images/portfolio/portfolio-img1.png'
-import Portfolio2 from '@/assets/img/all-images/portfolio/portfolio-img2.png'
-import Portfolio3 from '@/assets/img/all-images/portfolio/portfolio-img3.png'
-import Portfolio4 from '@/assets/img/all-images/portfolio/portfolio-img4.png'
 import Sublogo1 from '@/assets/img/icons/sublogo1.svg'
-import Aos from 'aos'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect } from 'react'
 import { Col, Container, Row } from 'react-bootstrap'
+import { PORTFOLIO_IMG } from './site-config'
+
+const projects: { name: string; img: string; wide: boolean; url?: string }[] = [
+  { name: 'Brightness Financial — Website Rebuild', img: `${PORTFOLIO_IMG}0.09657145661470601.jpg`, wide: true, url: 'https://brightness-vankine-revamp.vercel.app' },
+  { name: '24 Hour Realty — Real Estate Website', img: `${PORTFOLIO_IMG}0.506064853744253.jpg`, wide: false, url: 'https://24-hourrealty.com' },
+  { name: 'Spenner Services — Healthcare Teams', img: `${PORTFOLIO_IMG}0.3346522312836697.jpg`, wide: false },
+  { name: 'Food Ease Counseling — Malware Removal & Security Fix', img: `${PORTFOLIO_IMG}0.0658591960812458.jpg`, wide: true },
+  { name: 'Notary Page — Notary Directory Web App', img: `${PORTFOLIO_IMG}0.7870212756256413.jpg`, wide: true },
+]
 
 const Portfolio = () => {
-  useEffect(() => {
-    Aos.init({
-      duration: 1000,
-      once: true,
-    })
-    return () => {
-      Aos.refresh()
-    }
-  }, [])
   return (
     <>
       <div id="list-item-5">
@@ -34,7 +28,7 @@ const Portfolio = () => {
                   </h5>
                   <div className="space24" />
                   <h2 data-aos="fade-left" data-aos-duration={1000}>
-                    Innovation Designs
+                    Real Customer Websites
                   </h2>
                   <div className="space24" />
                   <h2 className="head" data-aos="fade-left" data-aos-duration={1100}>
@@ -43,50 +37,19 @@ const Portfolio = () => {
                 </div>
               </Col>
               <div className="space50" />
-              <Col lg={12} data-aos="fade-left" data-aos-duration={1000}>
-                <div className="portfolio-boxarea click-here">
-                  <div className="img1">
-                    <Link href="">
-                      <Image src={Portfolio1} alt="" />
-                    </Link>
+              {projects.map((p, i) => (
+                <Col lg={p.wide ? 12 : 6} md={p.wide ? 12 : 6} key={p.name} data-aos="fade-left" data-aos-duration={1000 + (i % 3) * 100}>
+                  <div className={`${p.wide ? 'portfolio-boxarea' : 'portfolio-boxarea2'} click-here`}>
+                    <div className="img1">
+                      <Link href={p.url ?? '#list-item-5'} {...(p.url ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                        <Image src={p.img} alt={`${p.name} screenshot`} loading="lazy" style={{ objectPosition: 'top' }} />
+                      </Link>
+                    </div>
+                    <div className="space24" />
+                    <Link href={p.url ?? '#list-item-5'} {...(p.url ? { target: '_blank', rel: 'noreferrer' } : {})}>{p.name}</Link>
                   </div>
-                  <div className="space24" />
-                  <Link href="">Reelup - E commercer Video Platform</Link>
-                </div>
-              </Col>
-              <Col lg={6} md={6} data-aos="fade-left" data-aos-duration={1100}>
-                <div className="portfolio-boxarea2 click-here">
-                  <div className="img1">
-                    <Link href="">
-                      <Image src={Portfolio3} alt="" />
-                    </Link>
-                  </div>
-                  <div className="space24" />
-                  <Link href="">Academy - Sales Career</Link>
-                </div>
-              </Col>
-              <Col lg={6} md={6} data-aos="fade-left" data-aos-duration={1200}>
-                <div className="portfolio-boxarea2 click-here">
-                  <div className="img1">
-                    <Link href="">
-                      <Image src={Portfolio4} alt="" />
-                    </Link>
-                  </div>
-                  <div className="space24" />
-                  <Link href="">Leadlogic- Dashboard Design</Link>
-                </div>
-              </Col>
-              <div className="col-lg-12" data-aos="fade-left" data-aos-duration={1100}>
-                <div className="portfolio-boxarea click-here">
-                  <div className="img1">
-                    <Link href="">
-                      <Image src={Portfolio2} alt="" />
-                    </Link>
-                  </div>
-                  <div className="space24" />
-                  <Link href="">Reelup - E commercer Video Platform</Link>
-                </div>
-              </div>
+                </Col>
+              ))}
             </Row>
           </Container>
         </div>
