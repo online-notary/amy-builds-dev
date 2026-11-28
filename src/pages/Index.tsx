@@ -1,5 +1,5 @@
 // Amy Builds — homepage
-import heroPhoto from "../../assets/img/all-images/hero/hero-img.png";
+import heroPhoto from "../../assets/img/all-images/hero/amy-patterson.jpg";
 // Booking link and contact email used across the page.
 const BOOKING_URL = "https://links.mediadrops.net/widget/bookings/amybuilds-consultation";
 const EMAIL = "amy@mediadrops.net";

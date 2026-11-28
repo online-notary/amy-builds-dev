@@ -78,7 +78,7 @@ a { color: var(--accent); }
 .ab-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
 
 .ab-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: center; }
-.ab-photo { width: 100%; aspect-ratio: 338 / 350; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 32px rgba(20, 33, 61, 0.15); }
+.ab-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; box-shadow: 0 12px 32px rgba(20, 33, 61, 0.15); }
 .ab-project { padding: 0; overflow: hidden; }
 .ab-project img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
 .ab-project .ab-tag { margin: 20px 24px 8px; }
