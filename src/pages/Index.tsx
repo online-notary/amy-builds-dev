@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   FiHome, FiUser, FiBriefcase, FiAward, FiFolder, FiMessageSquare, FiMail,
-  FiCalendar, FiLinkedin, FiFileText, FiCheck,
+  FiCalendar, FiLinkedin, FiFileText, FiCheck, FiMoon, FiSun,
 } from "react-icons/fi";
 import heroPhoto from "../../assets/img/all-images/hero/amy-patterson.jpg";
 import logo from "../../assets/img/logo/Amy.png";
@@ -156,6 +156,29 @@ const useActiveSection = () => {
   return active;
 };
 
+type Theme = "dark" | "light";
+
+const readTheme = (): Theme => {
+  try {
+    return localStorage.getItem("amy-theme") === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+};
+
+const useTheme = () => {
+  const [theme, setTheme] = useState<Theme>(readTheme);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("amy-theme", theme);
+    } catch {
+      /* storage unavailable: theme still applies for this visit */
+    }
+  }, [theme]);
+  return [theme, setTheme] as const;
+};
+
 const Eyebrow = ({ children }: { children: string }) => (
   <p className="am-eyebrow">
     <span className="am-dot" aria-hidden="true" />
@@ -165,14 +188,25 @@ const Eyebrow = ({ children }: { children: string }) => (
 
 const Index = () => {
   const active = useActiveSection();
+  const [theme, setTheme] = useTheme();
 
   return (
     <div className="am">
       <header className="am-top">
         <a href="#home" className="am-logo"><img src={logo} alt="Amy Builds" /></a>
-        <a href={BOOKING_URL} className="am-btn am-btn-sm" target="_blank" rel="noreferrer">
-          <FiCalendar aria-hidden="true" /> Book a call
-        </a>
+        <div className="am-top-right">
+          <div className="am-theme" role="group" aria-label="Color theme">
+            <button type="button" aria-label="Night mode" aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}>
+              <FiMoon aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Day mode" aria-pressed={theme === "light"} onClick={() => setTheme("light")}>
+              <FiSun aria-hidden="true" />
+            </button>
+          </div>
+          <a href={BOOKING_URL} className="am-btn am-btn-sm" target="_blank" rel="noreferrer">
+            <FiCalendar aria-hidden="true" /> Book a call
+          </a>
+        </div>
       </header>
 
       <nav className="am-rail" aria-label="Page sections">
