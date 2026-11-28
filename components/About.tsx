@@ -44,19 +44,19 @@ const About = () => {
                   <h4>Amy Patterson</h4>
                   <div className="space24" />
                   <p>
-                    I wanted to be a nurse, but as a single mom with two young sons, I couldn’t make daytime clinicals work. Technology classes fit my schedule. After my boys fell asleep, I’d study online at the kitchen table. My instructors encouraged me to solve problems with both logic and creativity, and 20 years later, that’s still what I enjoy about the work.
+                    I wanted to be a nurse, but as a single mom with two young sons, I couldn’t make daytime clinicals work. Technology classes fit my schedule. I went to school at night while my boys were asleep.
                   </p>
                   <div className="space16" />
                   <p>
-                    My medical training helped me understand how healthcare teams work. I’ve drawn on it in several roles, from building hospital reporting tools to developing software at UCLA Health. I’ve also built systems for law firms, insurers, and other businesses using .NET, SQL Server, and SharePoint.
+                    My medical training helped me understand how healthcare teams work, and I’ve drawn on it in several roles, from building hospital reporting tools to developing software at UCLA Health. Over the past 20 years, I’ve also built and supported software for a gas compression company, a movie theater chain, a law firm, a real estate firm, and MoneyGram.
                   </p>
                   <div className="space16" />
                   <p>
-                    In every technology job I’ve held, someone has needed a better way to keep track of something. Nobody wants to chase down a million spreadsheets just to find out who’s handling an invoice or where a request stands.
+                    In every technology job I’ve held, someone has needed a better way to keep track of something. Nobody wants to chase down a million spreadsheets to find out whether an invoice was paid or a request was approved. I enjoy building software that makes those answers easy to find.
                   </p>
                   <div className="space16" />
                   <p>
-                    Today, I help small and mid-sized businesses keep their software running smoothly and turn new ideas into tools they can use every day. If you’re looking for someone who’s easy to talk to and easy to work with, I’d love to hear what you have in mind. Reach out, and let’s talk about how to bring your idea to life.
+                    If you have an idea for your business, I’d love to hear it. I’m easy to talk to and easy to work with. Tell me what you have in mind, and I’ll walk you through your options in plain English so we can turn your idea into something you can use.
                   </p>
                 </div>
               </Col>
