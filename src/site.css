@@ -140,3 +140,10 @@ a { color: var(--accent); }
   .am-section { padding-top: 56px; }
   .am-panel { padding: 22px; }
 }
+
+/* Day mode: darker gold for text links so they stay readable on light backgrounds */
+:root[data-theme="light"] .am-alert a,
+:root[data-theme="light"] .am-price,
+:root[data-theme="light"] .am-tag,
+:root[data-theme="light"] h1 span,
+:root[data-theme="light"] h2 span { color: #a87900; }
