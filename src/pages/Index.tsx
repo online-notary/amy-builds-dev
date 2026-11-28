@@ -203,7 +203,7 @@ const Index = () => {
               <FiSun aria-hidden="true" />
             </button>
           </div>
-          <a href={BOOKING_URL} className="am-btn am-btn-sm" target="_blank" rel="noreferrer">
+          <a href={BOOKING_URL} className="am-btn am-btn-sm am-btn-ghost" target="_blank" rel="noreferrer">
             <FiCalendar aria-hidden="true" /> Book a call
           </a>
         </div>
