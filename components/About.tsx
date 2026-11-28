@@ -48,7 +48,11 @@ const About = () => {
                   </p>
                   <div className="space16" />
                   <p>
-                    My medical training helped me understand how healthcare teams work, and I’ve drawn on it in several roles, from building hospital reporting tools to developing software at UCLA Health. Over the past 20 years, I’ve also built and supported software for a gas compression company, a movie theater chain, a law firm, a real estate firm, and MoneyGram.
+                    I got my start in programming by building Microsoft Access applications with VBA. Stepping through the code one line at a time taught me how to follow the logic, see where things went wrong, and figure out why. That experience shaped how I understand and work with .NET today.
+                  </p>
+                  <div className="space16" />
+                  <p>
+                    Over the past 20 years, I’ve helped many hospitals build and support software, drawing on my medical training to understand how their teams work. I’ve also worked with a gas compression company, a movie theater chain, a law firm, a real estate firm, and a financial services company.
                   </p>
                   <div className="space16" />
                   <p>
