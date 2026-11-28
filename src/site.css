@@ -11,7 +11,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -84,6 +85,15 @@ a { color: var(--accent); }
 .ab-project .ab-tag { margin: 20px 24px 8px; }
 .ab-project h3, .ab-project p { margin-left: 24px; margin-right: 24px; }
 .ab-project p { margin-bottom: 24px; }
+
+.ab-side { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: 0 8px 24px rgba(20, 33, 61, 0.08); }
+.ab-side a { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; color: var(--muted); font-size: 20px; transition: background 0.15s, color 0.15s; }
+.ab-side a:hover, .ab-side a:focus-visible { background: var(--alt); color: var(--ink); outline: none; }
+.ab-side a.is-active { background: var(--accent); color: #fff; }
+.ab-side-tip { position: absolute; left: 54px; white-space: nowrap; background: var(--ink); color: #fff; font-size: 0.85rem; font-weight: 600; padding: 5px 10px; border-radius: 6px; opacity: 0; pointer-events: none; transform: translateX(-4px); transition: opacity 0.15s, transform 0.15s; }
+.ab-side a:hover .ab-side-tip, .ab-side a:focus-visible .ab-side-tip { opacity: 1; transform: none; }
+@media (min-width: 1100px) { .ab main, .ab-footer { padding-left: 64px; } }
+@media (max-width: 1099px) { .ab-side { display: none; } }
 
 @media (max-width: 860px) {
   .ab-hero-grid { grid-template-columns: 1fr; }

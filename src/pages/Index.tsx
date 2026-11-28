@@ -1,4 +1,6 @@
 // Amy Builds — homepage
+import { useEffect, useState } from "react";
+import { FiHome, FiBriefcase, FiMessageSquare, FiFolder, FiList, FiUser, FiMail } from "react-icons/fi";
 import heroPhoto from "../../assets/img/all-images/hero/amy-patterson.jpg";
 // Booking link and contact email used across the page.
 const BOOKING_URL = "https://links.mediadrops.net/widget/bookings/amybuilds-consultation";
@@ -110,8 +112,56 @@ const steps = [
   { n: "3", title: "I fix it and stay on", text: "I do the work, then keep your app healthy month to month." },
 ];
 
+const sideLinks = [
+  { id: "top", label: "Home", Icon: FiHome },
+  { id: "services", label: "Services", Icon: FiBriefcase },
+  { id: "testimonials", label: "Testimonials", Icon: FiMessageSquare },
+  { id: "work", label: "Work", Icon: FiFolder },
+  { id: "process", label: "How it works", Icon: FiList },
+  { id: "about", label: "About", Icon: FiUser },
+  { id: "contact", label: "Contact", Icon: FiMail },
+];
+
+const SideMenu = () => {
+  const [active, setActive] = useState("top");
+
+  useEffect(() => {
+    const sections = sideLinks
+      .map((l) => document.getElementById(l.id))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <nav className="ab-side" aria-label="Page sections">
+      {sideLinks.map(({ id, label, Icon }) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          className={active === id ? "is-active" : undefined}
+          aria-label={label}
+          aria-current={active === id ? "true" : undefined}
+        >
+          <Icon aria-hidden="true" />
+          <span className="ab-side-tip">{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+};
+
 const Index = () => (
   <div className="ab">
+    <SideMenu />
     <header className="ab-nav">
       <div className="ab-wrap ab-nav-inner">
         <a href="#top" className="ab-logo">Amy Builds</a>
@@ -124,8 +174,8 @@ const Index = () => (
       </div>
     </header>
 
-    <main id="top">
-      <section className="ab-hero">
+    <main>
+      <section id="top" className="ab-hero">
         <div className="ab-wrap ab-hero-grid">
           <div>
           <p className="ab-eyebrow">Senior .NET, React &amp; SQL developer · Texas</p>
@@ -176,7 +226,7 @@ const Index = () => (
         </div>
       </section>
 
-      <section className="ab-section ab-alt">
+      <section id="testimonials" className="ab-section ab-alt">
         <div className="ab-wrap">
           <h2>What people I've worked with say</h2>
           <div className="ab-grid2">
@@ -209,7 +259,7 @@ const Index = () => (
         </div>
       </section>
 
-      <section className="ab-section ab-alt">
+      <section id="process" className="ab-section ab-alt">
         <div className="ab-wrap">
           <h2>How it works</h2>
           <div className="ab-grid3">
