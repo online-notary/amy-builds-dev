@@ -26,7 +26,7 @@ const Main = () => {
           </h1>
           <div className="space24" />
           <p data-aos="fade-left" data-aos-duration={1100}>
-            20+ years building and supporting the apps companies depend on, including at major Texas law firms. I fix what’s broken, upgrade what’s outdated, and stay on so it doesn’t happen again.
+            20+ years building and supporting the apps companies depend on, including hospitals, law firms and financial services companies. I fix what’s broken, upgrade what’s outdated, and stay on so it doesn’t happen again.
           </p>
           <div className="arrow" data-aos="fade-left" data-aos-duration={1200}>
             <Link href="#list-item-3" aria-label="See services">

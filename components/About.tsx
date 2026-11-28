@@ -87,7 +87,7 @@ const About = () => {
                     <Link href="#list-item-6">Enterprise .NET &amp; SharePoint Developer</Link>
                   </h4>
                   <div className="space16" />
-                  <p>Including major Texas law firms</p>
+                  <p>Including hospitals, law firms and financial services companies</p>
                   <div className="space32" />
                   <Link href="#list-item-3">Today</Link>
                   <div className="space16" />
